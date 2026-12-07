@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>차부기 웹 체험판</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>차부기 <span class="sub">웹 체험판</span></h1>
+  <p class="intro">차부기는 전기차 충전비를 적는 아이폰 차계부입니다. 아이폰이 없어도 이 페이지에서 입력 칸 자동 계산, 결제 화면 사진으로 칸 채우기, 이번 달 요약을 체험할 수 있습니다.</p>
+  <p class="store"><a href="https://apps.apple.com/kr/app/id6836676544" rel="noopener">App Store 에서 「차부기:전기차 차계부」 보기</a></p>
+</header>
+
+<section class="card" aria-labelledby="h-entry">
+  <h2 id="h-entry">1 · 충전 입력</h2>
+  <p class="hint">단가 · 충전량 · 총액 가운데 두 칸을 넣으면 남은 칸을 앱과 같은 규칙으로 계산합니다. 단가가 있으면 충전량 · 총액 중 마지막에 넣은 칸으로 다른 칸을 다시 계산하고, 계산한 칸에는 「자동」이 붙습니다.</p>
+
+  <div class="photo-row">
+    <div class="photo-head">
+      <h3>2 · 사진으로 칸 채우기 시연</h3>
+      <span id="photo-status" class="photo-status" role="status" aria-live="polite"></span>
+    </div>
+    <p class="hint">합성 결제 화면 한 장을 고르면 읽은 값이 아래 입력 칸에 들어갑니다.</p>
+    <div id="thumbs" class="thumbs"></div>
+    <div id="shot" class="shot" hidden>
+      <div id="shot-svg" class="shot-big"></div>
+      <div class="shot-side">
+        <p id="shot-note"></p>
+        <ul class="legend">
+          <li><span class="tag src-rule">규칙</span> 글자 인식과 규칙이 읽은 칸</li>
+          <li><span class="tag src-ai">AI</span> 규칙이 비운 칸을 기기 안 AI 가 읽은 칸</li>
+          <li><span class="tag mark-photo">사진</span> 사진에서 읽고 산술로 확인한 값</li>
+          <li><span class="tag mark-check">확인</span> 사진에서 읽었지만 확인이 필요한 값</li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclose">앱에서는 아이폰 안에서 글자 인식과 규칙이 먼저 읽고, 규칙이 비운 칸만 기기 안 AI 가 읽습니다. 이 체험판은 그 결과를 미리 담아 보여 줍니다. 기기 안 AI 는 iOS 26 이상에서 Apple Intelligence 를 켠 지원 기기에서만 쓰고, 그 밖의 기기는 규칙만 씁니다. AI 가 낸 값은 화면 글자에 그대로 있고 총액 · 충전량 · 단가 산술이 맞을 때만 넣으며, 언제나 「확인」을 붙입니다. 앱은 사진과 인식한 글자를 저장하지 않고 기기 밖으로 보내지 않습니다.</p>
+  </div>
+
+  <div class="fields">
+    <label class="field"><span class="lab">일시 <span id="tag-when" class="tags"></span></span>
+      <input id="f-when" type="datetime-local"></label>
+    <label class="field"><span class="lab">단가 <span id="tag-price" class="tags"></span></span>
+      <span class="inp"><input id="f-price" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">원/kWh</span></span></label>
+    <label class="field"><span class="lab">충전량 <span id="tag-energy" class="tags"></span></span>
+      <span class="inp"><input id="f-energy" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">kWh</span></span></label>
+    <label class="field"><span class="lab">총액 <span id="tag-amount" class="tags"></span></span>
+      <span class="inp"><input id="f-amount" inputmode="numeric" autocomplete="off" placeholder="0"><span class="unit">원</span></span></label>
+    <label class="check"><input id="f-free" type="checkbox"> 무료(총액 0원)</label>
+    <label class="field"><span class="lab">주행거리 <span class="opt">비워도 됨</span></span>
+      <span class="inp"><input id="f-odo" inputmode="numeric" autocomplete="off" placeholder="예: 22,800"><span class="unit">km</span></span></label>
+  </div>
+  <div class="actions">
+    <button id="add" type="button" class="primary" disabled>총액 입력 필요</button>
+    <button id="clear" type="button" class="ghost">비움</button>
+  </div>
+  <p id="banner" class="banner" role="status" aria-live="polite"></p>
+</section>
+
+<section class="card" id="summary" aria-labelledby="h-sum">
+  <h2 id="h-sum">3 · 이번 달 요약</h2>
+  <p class="hint">합성 충전 기록으로 앱 첫 화면과 같은 지표를 계산합니다. 체험판 기준 시각은 <span id="now-label"></span> 입니다. 1번에서 추가한 기록도 함께 계산합니다.</p>
+  <div class="dash">
+    <div id="d-title" class="d-title"></div>
+    <div id="d-total" class="d-total"></div>
+    <div id="d-compare" class="d-compare"></div>
+    <div id="d-stats" class="stats"></div>
+    <p id="d-reason" class="d-reason" hidden></p>
+  </div>
+  <h3 class="list-h">기록 <span id="list-count" class="opt"></span></h3>
+  <ul id="list" class="list"></ul>
+</section>
+
+<footer class="foot">
+  <p>이 체험판의 기록은 브라우저 밖으로 나가지 않으며 저장되지 않습니다. 새로 고치면 처음 상태로 돌아갑니다.</p>
+  <p><a href="https://piko9388.github.io/chabugi/privacy.html" rel="noopener">개인정보 처리방침</a></p>
+  <p class="opt">충전 사업자 이름 · 금액 · 주행거리는 모두 지어낸 값입니다.</p>
+</footer>
+
+</div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

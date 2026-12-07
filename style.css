@@ -1,0 +1,121 @@
+/* 색은 앱 Carlog/Design.swift 의 Palette(일렉트릭 틸) 값을 씁니다. AI 칸 색(보라)만 체험판에서 더했습니다. */
+:root {
+  --accent: #0B7A6E; --on-accent: #FFFFFF;
+  --accent-soft: #E6F4F1; --on-accent-soft: #075E55;
+  --bg: #F3F4F5; --card: #FFFFFF;
+  --text: #16161A; --text2: #6E6E78; --text3: #9A9AA2;
+  --line: #EDEDF0; --field: #F4F5F6; --chip: #F1F2F4;
+  --soon: #FEF3DC; --on-soon: #92400E;
+  --ai: #6D28D9; --ai-soft: #EFE7FD;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #2DD4B4; --on-accent: #06201C;
+    --accent-soft: #0F2E29; --on-accent-soft: #5EEAD0;
+    --bg: #0E0F11; --card: #1C1D20;
+    --text: #F5F5F7; --text2: #A3A3AA; --text3: #6E6E76;
+    --line: #2E2F33; --field: #27282C; --chip: #27282C;
+    --soon: #3A2C0E; --on-soon: #F5C35B;
+    --ai: #C4B5FD; --ai-soft: #2A2140;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom)); }
+a { color: var(--accent); }
+h1 { font-size: 28px; margin: 8px 0 4px; }
+h1 .sub { font-size: 17px; font-weight: 600; color: var(--text2); }
+h2 { font-size: 20px; margin: 0 0 6px; }
+h3 { font-size: 17px; margin: 0; }
+.intro { margin: 0 0 6px; }
+.store { margin: 0 0 16px; font-weight: 600; }
+.card { background: var(--card); border-radius: 16px; padding: 18px 16px; margin: 0 0 16px; }
+.hint { color: var(--text2); font-size: 14px; margin: 0 0 12px; }
+.opt { color: var(--text2); font-size: 13px; font-weight: 400; }
+
+/* 사진 시연 */
+.photo-row { background: var(--accent-soft); border-radius: 12px; padding: 14px 12px; margin: 0 0 16px; }
+.photo-row .hint { color: var(--on-accent-soft); }
+.photo-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; }
+.photo-status { font-size: 14px; font-weight: 600; color: var(--on-accent-soft); }
+.thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.thumb { min-width: 0; appearance: none; border: 2px solid transparent; background: var(--card); color: var(--text); border-radius: 12px; padding: 6px 6px 8px; cursor: pointer; font: inherit; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.thumb.on { border-color: var(--accent); }
+.thumb .shot-svg { width: 100%; max-width: 110px; height: auto; }
+.shot { display: grid; grid-template-columns: minmax(0, 260px) 1fr; gap: 14px; margin-top: 12px; align-items: start; }
+.shot-big .shot-svg { width: 100%; height: auto; display: block; }
+.shot-side p { margin: 0 0 10px; font-size: 14px; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.legend li { margin: 0 0 6px; }
+.disclose { margin: 12px 0 0; font-size: 13px; color: var(--on-accent-soft); }
+.shot-svg .phone { fill: var(--card); stroke: var(--line); stroke-width: 2; }
+.shot-svg .notch { fill: var(--line); }
+.shot-svg text { fill: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+.shot-svg text.dim { fill: var(--text2); }
+.shot-svg .hl-rule { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 2; }
+.shot-svg .hl-ai { fill: var(--ai-soft); stroke: var(--ai); stroke-width: 2; stroke-dasharray: 5 3; }
+.shot-svg .hl-label { font-size: 11px; font-weight: 700; }
+.shot-svg .hl-label-rule { fill: var(--accent); }
+.shot-svg .hl-label-ai { fill: var(--ai); }
+
+/* 입력 칸 */
+.fields { display: grid; gap: 10px; }
+.field { display: block; border-left: 4px solid transparent; padding-left: 8px; margin-left: -12px; }
+.field[data-src="rule"] { border-left-color: var(--accent); }
+.field[data-src="ai"] { border-left-color: var(--ai); }
+.lab { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--text2); margin-bottom: 4px; flex-wrap: wrap; }
+.tags { display: inline-flex; gap: 4px; }
+.inp { display: flex; align-items: center; background: var(--field); border-radius: 10px; padding: 0 12px; }
+.inp input, #f-when { flex: 1; min-width: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 18px; padding: 10px 0; outline: none; }
+#f-when { background: var(--field); border-radius: 10px; padding: 10px 12px; width: 100%; font-size: 16px; }
+.inp:focus-within, #f-when:focus { box-shadow: 0 0 0 2px var(--accent); }
+.inp input.is-auto { color: var(--text2); }
+.inp input:disabled { color: var(--text2); }
+.unit { color: var(--text2); font-size: 15px; margin-left: 6px; white-space: nowrap; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 44px; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.tag { display: inline-block; font-size: 12px; font-weight: 600; line-height: 1; padding: 4px 8px; border-radius: 999px; background: var(--chip); color: var(--text2); white-space: nowrap; }
+.tag.src-rule { background: var(--accent); color: var(--on-accent); }
+.tag.src-ai { background: var(--ai); color: var(--card); }
+.tag.mark-check { background: var(--soon); color: var(--on-soon); }
+.tag.added-tag { background: var(--accent-soft); color: var(--on-accent-soft); margin-right: 6px; }
+
+.actions { display: flex; gap: 8px; margin-top: 16px; }
+button.primary { flex: 1; min-height: 48px; border: 0; border-radius: 12px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 700; font-size: 17px; cursor: pointer; }
+button.primary:disabled { background: var(--chip); color: var(--text3); cursor: default; }
+button.ghost { min-height: 48px; min-width: 72px; border: 0; border-radius: 12px; background: var(--chip); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.banner { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--on-accent-soft); min-height: 1em; }
+
+/* 요약 */
+.dash { border-radius: 12px; }
+.d-title { font-size: 15px; color: var(--text2); }
+.d-total { font-size: 34px; font-weight: 700; line-height: 1.2; }
+.d-compare { font-size: 15px; color: var(--text2); margin-bottom: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat { appearance: none; border: 0; background: var(--field); border-radius: 10px; padding: 10px; text-align: left; font: inherit; color: var(--text); cursor: pointer; min-height: 44px; display: flex; flex-direction: column; }
+.stat-l { font-size: 13px; color: var(--text2); }
+.stat-v { font-size: 16px; font-weight: 600; }
+.stat.na .stat-v { color: var(--text2); }
+.d-reason { white-space: pre-line; font-size: 13px; color: var(--text2); margin: 8px 0 0; }
+.list-h { margin: 18px 0 6px; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 10px 0; border-top: 1px solid var(--line); }
+.list li.added { background: var(--accent-soft); border-radius: 8px; padding-left: 8px; padding-right: 8px; }
+.li-main { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; }
+.li-sub { font-size: 13px; color: var(--text2); }
+
+.foot { font-size: 13px; color: var(--text2); text-align: center; padding: 8px 0 24px; }
+.foot p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  .shot { grid-template-columns: 1fr; }
+  .shot-big { max-width: 260px; margin: 0 auto; }
+  .stat-v { font-size: 15px; }
+}
